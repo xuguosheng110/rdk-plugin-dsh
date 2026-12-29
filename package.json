@@ -1,0 +1,49 @@
+{
+  "name": "dsh-plugin-rdk",
+  "version": "1.0.0",
+  "description": "Connect RDK boards, search the official knowledge base and run BPU object detection.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": "https://github.com/xuguosheng110/rdk-plugin-dsh",
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "sync-core": "node scripts/sync-core.mjs"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "rdk",
+    "mcp",
+    "hardware"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6 || ^0.3.0-rc.0 || ^0.4.0-rc.0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.1.0-rc.6 || ^0.3.0-rc.0 || ^0.4.0-rc.0",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "CORE.json",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ]
+}
