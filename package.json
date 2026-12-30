@@ -44,6 +44,9 @@
     "CORE.json",
     "SECURITY.md",
     "THIRD_PARTY_NOTICES.md",
-    "LICENSE"
+    "LICENSE",
+    "docs",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
   ]
 }

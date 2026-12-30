@@ -1,3 +1,4 @@
+import { live } from '../scripts/live-test.mjs'
 import { register } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { setTimeout as wait } from 'node:timers/promises'
@@ -93,25 +94,15 @@ test(
     }
   },
 )
-test('Configured knowledge URL, live get_status, lazy stdio, system disk and clean dispose', async (t) => {
+test('Lazy stdio, system disk and clean dispose', async (t) => {
   const children = []
   const start = ChildProcess.prototype.spawn
   t.mock.method(ChildProcess.prototype, 'spawn', function (options) {
     children.push(this)
     return start.call(this, options)
   })
-  const original = globalThis.fetch
-  const endpoint = 'https://rdk.d-robotics.cc/mcp?client=rdk'
-  let requests = 0
-  globalThis.fetch = (url, init) => {
-    assert.equal(String(url), endpoint)
-    requests++
-    return original(url, init)
-  }
-  const service = await load({ allowFlash: true, knowledgeUrl: endpoint })
+  const service = await load({ allowFlash: true })
   try {
-    assert.equal((await service.run('rdk_kb_get_status')).version, '0.4.1')
-    assert(requests >= 4)
     assert.equal(children.length, 0)
     assert.deepEqual(await service.run('rdk_discover_devices', { channels: ['profiles'] }), {
       profiles: [],
@@ -125,10 +116,28 @@ test('Configured knowledge URL, live get_status, lazy stdio, system disk and cle
     assert.equal(result.code, 'ERR_SYSTEM_DISK_BLOCKED')
     assert.equal(children.length, 1)
   } finally {
-    globalThis.fetch = original
     await service.dispose()
   }
   for (let i = 0; i < 80 && children[0]?.exitCode === null; i++) await wait(50)
   assert.equal(children[0].exitCode, 0)
   await assert.rejects(service.run('rdk_discover_devices', { channels: [] }), /disposed/)
 })
+
+test('Configured knowledge URL and live get_status', (t) => live(t, async () => {
+  const original = globalThis.fetch
+  const endpoint = 'https://rdk.d-robotics.cc/mcp?client=rdk'
+  let requests = 0
+  globalThis.fetch = (url, init) => {
+    assert.equal(String(url), endpoint)
+    requests++
+    return original(url, init)
+  }
+  const service = await load({ knowledgeUrl: endpoint })
+  try {
+    assert.equal((await service.run('rdk_kb_get_status')).version, '0.4.1')
+    assert(requests >= 4)
+  } finally {
+    globalThis.fetch = original
+    await service.dispose()
+  }
+}))
