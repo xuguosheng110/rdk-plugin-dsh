@@ -36,8 +36,9 @@ const kb = [
 const entry = resolve(core.entry)
 const endpoint = remote
 test('Pinned byte-for-byte core and notices', () => {
-  assert.equal(core.commit, '32d89b37943db80745d44747c47ef676e2427f42')
-  assert.equal(core.sha256, '27f9c1400515895e7e89bd15ac5af1c169768e36157718ef3910a2073268e1b8')
+  assert.equal(core.version, json('package.json').version)
+  assert.equal(core.commit, 'abbe16a40b1f9e6bae07c3a058d18ea95e18d9e2')
+  assert.equal(core.sha256, 'ee2a9e8ed0d52440ba8775c38b06d2694563cff736f9eb919e3bed26dd291dd0')
   for (const [file, source, expected] of [
     [entry, core.source, core.sha256],
     ['THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md', core.noticesSha256],
@@ -63,6 +64,7 @@ test('Configured stdio initialize, eleven tools, read-only call and system disk 
   try {
     const info = await client.start()
     assert.equal(info.serverInfo.name, 'rdk-hardware-mcp')
+    assert.equal(info.serverInfo.version, core.version)
     assert.equal(info.protocolVersion, '2025-03-26')
     const { tools } = await client.request('tools/list', {})
     assert.deepEqual(tools.map((t) => t.name).sort(), exp.sort())

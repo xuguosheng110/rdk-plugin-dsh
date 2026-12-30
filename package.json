@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-rdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect RDK boards, search the official knowledge base and run BPU object detection.",
   "type": "module",
   "license": "MIT",
