@@ -2,7 +2,11 @@
 
 Connect RDK boards over SSH or serial, inspect CPU and BPU metrics, transfer development files and run the first object detection example. The package embeds the local Node.js hardware server and connects separately to the public read-only RDK knowledge service. No board or camera is required to validate the package.
 
-适用于 Node.js 22+，内置 [rdk-hardware-mcp](https://github.com/xuguosheng110/rdk-hardware-mcp/tree/db02f54d226fe73ac925d6d3939b852940f24c33) 的 ESM 单文件。硬件服务 rdk-hardware 使用 stdio 提供 11 个工具。rdk-knowledge 通过免密只读 Streamable HTTP 连接 https://rdk.d-robotics.cc/mcp ，基线 v0.4.1，提供 7 个工具。
+适用于 Node.js 22+，内置 [rdk-hardware-mcp](https://github.com/xuguosheng110/rdk-hardware-mcp/tree/b50df81ab00a0f0c48e4a831a2953c4876e7afc2) 的 ESM 单文件。硬件服务 rdk-hardware 使用 stdio 提供 11 个工具。rdk-knowledge 通过免密只读 Streamable HTTP 连接 https://rdk.d-robotics.cc/mcp ，基线 v0.4.1，提供 7 个工具。
+
+## 本地连接
+
+macOS 和 Linux 串口需要 python3，同一文件描述符完成配置与采集。默认只读。仅确认控制台空闲且不在密码或引导界面时，省略 command 并传 wake:true 发送单个回车。检查 login_prompt 和 password_prompt。USB 的 ERR_USB_SUBNET_MISMATCH 仅指 IPv4，优先检查 IPv6 probes 并保留作用域。配置建议不会自动执行。
 
 ## 安装与配置
 
@@ -11,6 +15,8 @@ Connect RDK boards over SSH or serial, inspect CPU and BPU metrics, transfer dev
 ```sh
 dsh plugin --profile web add ./dsh-plugin-rdk-1.0.0.tgz
 ```
+
+仅验证时可选一个全新的独立名称，先执行 `dsh --profile rdk-verify --from-default-profile headless --dump-config`。此命令会覆盖同名配置，仅可用于尚不存在的名称。随后执行 `dsh plugin --profile rdk-verify add "$PWD"` 与 `dsh --profile rdk-verify --dump-config` 确认 bundle 和最终挂载。直接安装目录会产生链接，保留源目录。
 
 桌面端需在对应插件管理器选取同一包。检查 Profile 的 bundle 列表已引用该包，检查宿主提供了 package.json 中的四个对等依赖。更新后按宿主提示重开会话，必要时经用户同意重启对应实例，不要把桌面和 CLI 配置互相覆盖。
 
